@@ -1,43 +1,34 @@
-<div align="center">
+<h1 align="center">
+  <img src="docs/banner.png" width="100%" alt="金融日报 V5 · 报刊风市场要闻长图" />
+</h1>
 
-<a href="https://github.com/EDboy-616/finance-daily-skill">
-  <img src="docs/banner.png" alt="金融日报 V5" width="860">
-</a>
+<p align="center">
+  <a href="#产出预览"><strong>产出预览</strong></a>　·　<a href="#为什么是它">为什么是它</a>　·　<a href="#快速开始">快速开始</a>　·　<a href="#跨宿主两种机制各有取舍">跨宿主安装</a>　·　<a href="#数据源与复核矩阵">数据源</a>　·　<a href="#技术文档">技术文档</a>　·　<a href="#版本">版本</a>
+</p>
 
-<br>
+**金融日报 V5** 说一句「金融日报」，自动采集公开市场行情、检索权威媒体要闻，产出一份报刊风（editorial）金融要闻日报——网页必交，具备渲染能力时附高清长图。
 
-<img src="https://img.shields.io/badge/Agent_Skills-v5.0.1-b08a2e?style=for-the-badge" alt="Agent Skills v5.0.1">
-<img src="https://img.shields.io/badge/API_Key-不需要-b23b2e?style=for-the-badge" alt="无需 API Key">
-<img src="https://img.shields.io/badge/行情脚本-零第三方依赖-1e7a52?style=for-the-badge" alt="行情脚本零第三方依赖">
-<img src="https://img.shields.io/badge/宿主适配-15_个目标-1c2230?style=for-the-badge" alt="15 个安装目标">
-<img src="https://img.shields.io/badge/交付-HTML_+_可选3x_PNG-b08a2e?style=for-the-badge" alt="HTML 必交，3x PNG 可选">
+硬行情走脚本，新闻走检索与网页；每个数字要么来自脚本，要么有 ≥2 个权威源一致。取不到就撤下或标「待核」，**不编造、不取平均**。
 
-<br>
+<p align="center">
+  <code>Agent Skills v5.0.1</code>　<code>15 个安装目标</code>　<code>零 API Key</code>　<code>Python 3.8+</code>　<code>HTML + 可选 3x PNG</code>
+</p>
 
-<a href="https://github.com/EDboy-616/finance-daily-skill/actions/workflows/verify.yml">
-  <img src="https://github.com/EDboy-616/finance-daily-skill/actions/workflows/verify.yml/badge.svg" alt="CI">
-</a>
-<a href="https://agentskills.io/specification">
-  <img src="https://img.shields.io/badge/规范-agentskills.io-4a5366" alt="Agent Skills 规范">
-</a>
-<img src="https://img.shields.io/badge/python-3.8+-4a5366" alt="Python 3.8+">
-<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4a5366" alt="MIT"></a>
+**V5.0.1 更新**　能力探测前置、降级档位自审豁免、缺渲染依赖只交 HTML；统一非交易日时点口径（`curmktstatus` 不再等同盘中、dateline 以 `meta.actual_data_date` 为准）。
 
-<br><br>
-
-说一句 <b>「金融日报」</b>，自动采集公开市场行情、检索权威媒体要闻，<br>
-产出一份<b>报刊风（editorial）金融要闻日报</b>——网页必交，具备渲染能力时附高清长图。
-
-</div>
-
-<br>
+<p align="center">
+  <a href="https://github.com/EDboy-616/finance-daily-skill/actions/workflows/verify.yml"><img src="https://github.com/EDboy-616/finance-daily-skill/actions/workflows/verify.yml/badge.svg" alt="CI"></a>
+  <a href="https://agentskills.io/specification"><img src="https://img.shields.io/badge/规范-agentskills.io-4a5366" alt="Agent Skills 规范"></a>
+  <img src="https://img.shields.io/badge/python-3.8+-4a5366" alt="Python 3.8+">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-4a5366" alt="MIT"></a>
+</p>
 
 > [!NOTE]
 > **接手的 agent 请先读 [HANDOFF.md](HANDOFF.md)** —— 项目状态、架构约定、验证方法、待办事项都在那里。本 README 面向使用者。
 
 ---
 
-## ✦ 产出预览
+## 产出预览
 
 **报头与头版** —— 日期 / 时段 / 数据时点，价格速览条十卡一屏看完，主稿配 TOP 5 要点。
 
@@ -71,7 +62,7 @@
 
 ---
 
-## ✦ 为什么是它
+## 为什么是它
 
 | 常见做法 | 代价 | 本技能 |
 |:--|:--|:--|
@@ -88,7 +79,7 @@
 
 ---
 
-## ✦ 快速开始
+## 快速开始
 
 ```bash
 git clone https://github.com/EDboy-616/finance-daily-skill.git
@@ -121,7 +112,7 @@ python scripts/fetch_public.py --date 2026-11-12 --out-dir ./raw
 
 ---
 
-## ✦ 跨宿主：两种机制，各有取舍
+## 跨宿主：两种机制，各有取舍
 
 `SKILL.md` 是唯一事实源（[Agent Skills 开放规范](https://agentskills.io/specification)）。装到别的宿主有**两条路**，本仓库两条都支持：
 
@@ -186,7 +177,7 @@ python scripts/fetch_public.py --date 2026-11-12 --out-dir ./raw
 
 ---
 
-## ✦ 数据源与复核矩阵
+## 数据源与复核矩阵
 
 | 指标 | 主源 | 复核源 |
 |:--|:--|:--|
@@ -203,7 +194,7 @@ python scripts/fetch_public.py --date 2026-11-12 --out-dir ./raw
 
 ---
 
-## ✦ 目录结构
+## 目录结构
 
 ```
 finance-daily-skill/
@@ -237,7 +228,7 @@ finance-daily-skill/
 
 ---
 
-## ✦ 其他安装方式
+## 其他安装方式
 
 <details>
 <summary><b>① GitHub CLI —— gh skill（官方安装器，v2.90+）</b></summary>
@@ -298,7 +289,7 @@ python scripts/build_adapters.py --check && python scripts/validate_skill.py
 
 ---
 
-## ✦ 维护者须知
+## 维护者须知
 
 改 `SKILL.md` 后必须重新生成适配层并自检：
 
@@ -314,7 +305,7 @@ python scripts/validate_skill.py     # 规范合规 + 宿主上限 + 引用路�
 
 ---
 
-## ✦ 已知限制
+## 已知限制
 
 - **没有「检索网页」能力的宿主自动降级为行情版**；缺什么降什么档，但数据铁律不放宽。
 - **非 Claude 宿主上触发词不会自动生效**，除非走 inject 模式（正文常驻）。这是各家 agent 的能力边界，不是本技能的缺陷。
@@ -328,7 +319,7 @@ python scripts/validate_skill.py     # 规范合规 + 宿主上限 + 引用路�
 
 ---
 
-## ✦ 版本
+## 版本
 
 | 版本 | 要点 |
 |:--|:--|
@@ -338,12 +329,14 @@ python scripts/validate_skill.py     # 规范合规 + 宿主上限 + 引用路�
 
 ---
 
-## ✦ License
+---
+
+## License
 
 [MIT](LICENSE) · 仅供信息参考，不构成投资建议
 
 <br>
 
-<div align="center">
-<sub>如果这个技能帮你省下了每天早上翻十个网站的时间，给个 ⭐ 吧</sub>
-</div>
+<p align="center">
+  <strong>finance-daily-skill</strong>　 ·　 V5.0.1　 ·　 红涨绿跌　 ·　 <a href="#产出预览">返回顶部 ↑</a>
+</p>
