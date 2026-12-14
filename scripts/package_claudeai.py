@@ -4,15 +4,15 @@
 package_claudeai.py — 打出能直接上传 claude.ai / 提交 Skills API 的 zip。
 
 用法:
-  python scripts/package_claudeai.py                # → dist/finance-daily-v5-<version>.zip
+  python scripts/package_claudeai.py                # → dist/finance-daily-skill-<version>.zip
   python scripts/package_claudeai.py --dry-run      # 只列会进包的文件与大小
   python scripts/package_claudeai.py --out D:\\x.zip
 
 为什么需要它（这一步手工很容易错）:
   claude.ai 的上传接口要求 **压缩包根就是 skill 文件夹本身**：
-      finance-daily-v5/SKILL.md
-      finance-daily-v5/scripts/...
-      finance-daily-v5/assets/...
+      finance-daily-skill/SKILL.md
+      finance-daily-skill/scripts/...
+      finance-daily-skill/assets/...
   把 SKILL.md 直接压在 zip 根、或多套一层目录，导入都会失败。
   包内文件夹名必须与 frontmatter 的 name 一致（否则报 folder name doesn't match）。
 

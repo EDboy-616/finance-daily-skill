@@ -1,14 +1,14 @@
 <!-- DO NOT EDIT · 由 scripts/build_adapters.py 从 SKILL.md v5.0.1 自动生成。改内容请改源文件后重跑该脚本；--check 会抓出漂移。 -->
 
-# finance-daily-v5 · GEMINI.md 适配（Gemini CLI）
+# finance-daily-skill · GEMINI.md 适配（Gemini CLI）
 
-> 由 SKILL.md v5.0.1 生成 · 整篇 10696 字符
+> 由 SKILL.md v5.0.1 生成 · 整篇 10723 字符
 
 ## 安装
 
 1. **注入式（触发词自动生效的唯一途径）**：把本文件整篇放到 `GEMINI.md（项目根）或 ~/.gemini/GEMINI.md`。
-2. **原生 skills（按需加载，省上下文）**：把整个仓库复制为 `~/.gemini/skills/finance-daily-v5/`，由宿主按 description 自动加载或按各家语法显式调用。
-3. **通用安装器**：`npx skills add EDboy-616/finance-daily-v5`，GitHub CLI 也可 `gh skill install EDboy-616/finance-daily-v5`（v2.90+，装前可 `gh skill preview` 审阅）；或 `python scripts/install.py --list` 看全部目标。
+2. **原生 skills（按需加载，省上下文）**：把整个仓库复制为 `~/.gemini/skills/finance-daily-skill/`，由宿主按 description 自动加载或按各家语法显式调用。
+3. **通用安装器**：`npx skills add EDboy-616/finance-daily-skill`，GitHub CLI 也可 `gh skill install EDboy-616/finance-daily-skill`（v2.90+，装前可 `gh skill preview` 审阅）；或 `python scripts/install.py --list` 看全部目标。
 
 ## 触发
 
@@ -17,7 +17,7 @@
 ## 本宿主须知
 
 - 文件名可在 `.gemini/settings.json` 的 `context.fileName` 改；扩展包用 `gemini-extension.json` + `contextFileName`。
-- 原生 skill 需要显式 `/skill:finance-daily-v5` 调用；关键词自动路由只能靠注入式。
+- 原生 skill 需要显式 `/skill:finance-daily-skill` 调用；关键词自动路由只能靠注入式。
 
 ## 能力自查
 
@@ -49,7 +49,7 @@
 ## §0 路径基准（跨宿主第一步，别跳过）
 
 - 本文件所在目录记为 `<SKILL_DIR>`（即包含本 SKILL.md 的文件夹）。**宿主「执行命令」时的工作目录通常是用户的项目目录，不是 `<SKILL_DIR>`**，所以下文所有脚本与模板都必须写成 `<SKILL_DIR>/...` 的完整路径，不要假设相对路径能命中。
-- 定位 `<SKILL_DIR>`：优先用宿主报出的 skill 路径；否则按安装位置逐个探测（`.claude/skills/finance-daily-v5`、`~/.claude/skills/finance-daily-v5`、`.agents/skills/finance-daily-v5`、`~/.agents/skills/finance-daily-v5`），仍找不到就按文件名 `market_news_template.html` 检索。
+- 定位 `<SKILL_DIR>`：优先用宿主报出的 skill 路径；否则按安装位置逐个探测（`.claude/skills/finance-daily-skill`、`~/.claude/skills/finance-daily-skill`、`.agents/skills/finance-daily-skill`、`~/.agents/skills/finance-daily-skill`），仍找不到就按文件名 `market_news_template.html` 检索。
 - **产物一律写到当前工作目录**：行情 JSON → `./raw/`，成稿 HTML/PNG → `./outputs/`。不要往 `<SKILL_DIR>` 里写（安装目录可能只读，也不该被一次运行污染）。
 - `scripts/render.py` 的 HTML 入参相对/绝对都可（内部会解析成绝对 `file://` URI）；输出 PNG 路径按当前工作目录解析，父目录不存在会自动创建。
 

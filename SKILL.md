@@ -1,11 +1,11 @@
 ---
-name: finance-daily-v5
+name: finance-daily-skill
 description: 生成报刊风「金融日报」市场要闻长图（HTML + 高清 PNG 双交付）。当用户想要今日或每日的市场要闻总结、A股/港股/美股与美债行情速览、财经日报/市场简报/早报，或提出「今天市场怎么样，出张要闻图」「要闻更新」这类请求时使用——即使用户没有明说「金融日报」或「信息图」也应触发。数据全部来自公开行情接口与权威新闻源交叉核对，零连接器、零 API Key；产出只含市场公开信息。不要用于个股买卖建议、个人持仓分析、实时盯盘或交易操作。
 license: MIT
 compatibility: "需要宿主具备：执行 Python 3.8+ 命令、联网检索、打开网页抓正文、读写本地文件四类能力。行情接口需公网可达（新浪/CNBC/深交所/美国财政部）。PNG 渲染另需 playwright + chromium 与 Pillow，缺失时只交付 HTML。缺能力一律按正文 §9 降级，不因此放宽数据铁律。"
 metadata:
   version: "5.0.1"
-  author: finance-daily-v5 contributors
+  author: finance-daily-skill contributors
 ---
 
 
@@ -35,7 +35,7 @@ metadata:
 ## §0 路径基准（跨宿主第一步，别跳过）
 
 - 本文件所在目录记为 `<SKILL_DIR>`（即包含本 SKILL.md 的文件夹）。**宿主「执行命令」时的工作目录通常是用户的项目目录，不是 `<SKILL_DIR>`**，所以下文所有脚本与模板都必须写成 `<SKILL_DIR>/...` 的完整路径，不要假设相对路径能命中。
-- 定位 `<SKILL_DIR>`：优先用宿主报出的 skill 路径；否则按安装位置逐个探测（`.claude/skills/finance-daily-v5`、`~/.claude/skills/finance-daily-v5`、`.agents/skills/finance-daily-v5`、`~/.agents/skills/finance-daily-v5`），仍找不到就按文件名 `market_news_template.html` 检索。
+- 定位 `<SKILL_DIR>`：优先用宿主报出的 skill 路径；否则按安装位置逐个探测（`.claude/skills/finance-daily-skill`、`~/.claude/skills/finance-daily-skill`、`.agents/skills/finance-daily-skill`、`~/.agents/skills/finance-daily-skill`），仍找不到就按文件名 `market_news_template.html` 检索。
 - **产物一律写到当前工作目录**：行情 JSON → `./raw/`，成稿 HTML/PNG → `./outputs/`。不要往 `<SKILL_DIR>` 里写（安装目录可能只读，也不该被一次运行污染）。
 - `scripts/render.py` 的 HTML 入参相对/绝对都可（内部会解析成绝对 `file://` URI）；输出 PNG 路径按当前工作目录解析，父目录不存在会自动创建。
 

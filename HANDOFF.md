@@ -5,11 +5,11 @@
 
 ## 1. 这是什么项目
 
-**finance-daily-v5（金融日报 V5）**：一个 [Agent Skills 开放规范](https://agentskills.io/specification) 格式的技能包。用户对 agent 说「金融日报」等触发词，agent 采集公开市场数据，生成报刊风（暖纸底+金线+红涨绿跌）的金融市场要闻日报，双交付 HTML + 3x PNG 长图。
+**finance-daily-skill（金融日报 V5）**：一个 [Agent Skills 开放规范](https://agentskills.io/specification) 格式的技能包。用户对 agent 说「金融日报」等触发词，agent 采集公开市场数据，生成报刊风（暖纸底+金线+红涨绿跌）的金融市场要闻日报，双交付 HTML + 3x PNG 长图。
 
-- 来源：从 WorkBuddy 平台的「金融日报V5」skill 移植（2026-11-12 导出），正文逻辑未改，仅标准化。
-- 本地：`C:\AIdocument\GitHub-cc-ds\skill-2\test\finance-daily-v5`（分支 `main`）。
-- 远端：`https://github.com/EDboy-616/finance-daily-v5`（public，`origin` 已配置）。用户已授权推送（"推吧 直接用我的浏览器"），**后续改动默认本地提交 + 推送**；若用户说"先别推"则以他为准。
+- 来源：从 WorkBuddy 平台的「finance-daily-skill」skill 移植（2026-11-12 导出），正文逻辑未改，仅标准化。
+- 本地：`C:\AIdocument\GitHub-cc-ds\skill-2\test\finance-daily-skill`（分支 `main`）。
+- 远端：`https://github.com/EDboy-616/finance-daily-skill`（public，`origin` 已配置）。用户已授权推送（"推吧 直接用我的浏览器"），**后续改动默认本地提交 + 推送**；若用户说"先别推"则以他为准。
 
 ## 2. 当前状态（2026-11-12 第三轮：README 重做）
 
@@ -32,7 +32,7 @@
 
 ## 4. 跨宿主适配：两种机制（本项目核心特性）
 
-关键结论（2026-11-12 查官方文档得出，别再推翻）：**AGENTS.md 规范里没有 skill 机制，且 Codex / Gemini / Qwen / Cursor 都不按触发词路由**（Codex 要 `$finance-daily-v5`，Gemini 要 `/skill:…`）。所以：
+关键结论（2026-11-12 查官方文档得出，别再推翻）：**AGENTS.md 规范里没有 skill 机制，且 Codex / Gemini / Qwen / Cursor 都不按触发词路由**（Codex 要 `$finance-daily-skill`，Gemini 要 `/skill:…`）。所以：
 
 | 机制 | 实现 | 触发词自动生效？ | 代价 |
 |------|------|----------------|------|
@@ -57,7 +57,7 @@
 ## 5. 常用命令
 
 ```bash
-cd C:\AIdocument\GitHub-cc-ds\skill-2\test\finance-daily-v5
+cd C:\AIdocument\GitHub-cc-ds\skill-2\test\finance-daily-skill
 
 # 改 SKILL.md 后：重新生成 + 自检（提交前必跑）
 python scripts/build_adapters.py
@@ -72,7 +72,7 @@ python scripts/install.py --target all --dry-run
 python scripts/install.py --target agents --mode inject --project <你的项目目录>
 python scripts/install.py --target claude --mode skill --global
 
-# 打 claude.ai 上传包（根 = finance-daily-v5/ 文件夹）
+# 打 claude.ai 上传包（根 = finance-daily-skill/ 文件夹）
 python scripts/package_claudeai.py --dry-run
 python scripts/package_claudeai.py
 
@@ -100,17 +100,17 @@ python maintainer/make_docs_images.py
 - ✅ `install.py` 实测（2026-11-12，在 `test/_install_probe*/` 隔离目录）：inject 新建 / 追加 / 替换受管块均幂等，块外用户文本保留；skill 模式只复制 `SKILL.md + scripts/(仅 fetch_public.py、render.py) + assets/ + LICENSE`（维护脚本不进安装副本），重复跑无 `--force` 正确拒绝（exit 1）；`--project` 指定项目根生效；`--target all` 对共用落点去重。
 - ✅ `render.py` 端到端验证过：拿 `assets/market_news_template.html` 改日期渲染出 3240×8631 的 3x PNG，裁边正常、13 个板块与 ticker 十卡都在。playwright + Pillow 已在本机装好（chromium-1248 在 `%LOCALAPPDATA%\ms-playwright`）；`file:///" +` 拼接的旧 bug 已修为 `Path.resolve().as_uri()`，validator 有回归守卫。
 - ⚠️ **未做真实日报端到端**：模板渲染链路已验证，但 Step 0~7 的完整流程（含检索新闻、填内容）尚未串起来出过一张真图。
-- ✅ **已推送到 https://github.com/EDboy-616/finance-daily-v5（public，默认分支 main）**，CI `verify` 在 ubuntu-latest 与 windows-latest 双平台全绿；`dist/*.zip` 作为 artifact 留档（约 27 KB）。
+- ✅ **已推送到 https://github.com/EDboy-616/finance-daily-skill（public，默认分支 main）**，CI `verify` 在 ubuntu-latest 与 windows-latest 双平台全绿；`dist/*.zip` 作为 artifact 留档（约 27 KB）。
 - ✅ README 用图已生成并逐张目视确认（`docs/` 6 个文件，`make_docs_images.py` exit 0）；README 已用 GitHub 官方 markdown API 渲染后截图核对，修掉四处真实版面缺陷：① 宿主表 4 列导致「该宿主的坑」列被挤出容器 → 缩成 3 列 + 表下 6 条 bullet；② CJK 制表符按双宽渲染导致目录树 `#` 注释错位 → 改用纯 ASCII 连接符 `|--` / `` `-- `` + `ljust`；③ 左右双栏把细节图压到 430px → 改整宽上下排列 + 13 板块表变 4 列紧凑双栏；④ 宿主表「原生 skills」列用 ` · ` 分隔被挤成三行 → 改 `<br>`。
 - ⚠️ `install.py` 的宿主路径表来自官方文档 + skills.sh / skillfish / ruler 三家交叉核对，但未逐台实测；OpenCode / TRAE / Kiro / Roo / Goose / CodeBuddy / Antigravity 七家沿用社区约定。
 - ⚠️ `claude plugin validate .` 未跑过（本机 `gh` 未登录、未装 claude CLI）；`.claude-plugin/marketplace.json` 结构按官方实例写，`validate_skill.py` 只做了结构自检。
-- ⚠️ 乱码说明：`skill-2/test/_extracted/` 下两个文件名乱码的 md 是原 zip GBK 文件名导致（内容是「README_安装说明.md」和「打包说明_金融日报V5.md」），内容已无损失，不影响仓库。
+- ⚠️ 乱码说明：`skill-2/test/_extracted/` 下两个文件名乱码的 md 是原 zip GBK 文件名导致（内容是「README_安装说明.md」和「打包说明_finance-daily-skill.md」），内容已无损失，不影响仓库。
 
 ## 6b. CI 踩过的两个坑（已修，别改回去）
 
 两个坑根因相同：**生成结果依赖运行环境，等于不可复现**。
 
-1. **适配层漂移误报**：`detect_repo_slug()` 原本读 `git remote get-url origin`。本地没加 remote 时生成一版，CI checkout 后带 remote 生成另一版，`--check` 在 CI 必然报「7 个文件全部漂移」。现在唯一来源是签入仓库的 `maintainer/repo.txt`（一行 `EDboy-616/finance-daily-v5`），`FINANCE_DAILY_REPO` 环境变量仅作临时覆盖。**换仓库地址要同时改 repo.txt 和 README 克隆地址。**
+1. **适配层漂移误报**：`detect_repo_slug()` 原本读 `git remote get-url origin`。本地没加 remote 时生成一版，CI checkout 后带 remote 生成另一版，`--check` 在 CI 必然报「7 个文件全部漂移」。现在唯一来源是签入仓库的 `maintainer/repo.txt`（一行 `EDboy-616/finance-daily-skill`），`FINANCE_DAILY_REPO` 环境变量仅作临时覆盖。**换仓库地址要同时改 repo.txt 和 README 克隆地址。**
 2. **Windows stdout 编码**：`validate_skill.py` 打印 `✓` 时 runner 的 cp1252 抛 `UnicodeEncodeError`。`build_adapters.py` / `validate_skill.py` / `render.py` 现在开头都 `reconfigure(encoding="utf-8", errors="replace")`。新脚本必须照做，否则 windows-latest 会挂。
 3. **提交作者邮箱里的数字 ID 必须是该账号自己的**：本机曾有 EDboy-628 与 EDboy-616 两个 GitHub 账号，noreply 邮箱前缀的 `137130507` 是 628 的 ID。配成 `137130507+EDboy-616@users.noreply.github.com` 时 GitHub 按前缀 ID 匹配，把提交记到 **EDboy-628** 名下（网页贡献者列表串号）。616 的真实 ID 是 **354708082**，正确写法 `354708082+EDboy-616@users.noreply.github.com`。查真实 ID：`GET /users/<login>` 的 `id` 字段，或 `GET /user` 看 token 属于谁。
    - **踩坑补充（2026-11-12 15:05 已彻底修）**：第一次只 rebase 了 `6ed3a21` 之后的提交，把 `6ed3a21` 自己漏在外面，导致「修完还剩 6 个 628」。**改身份必须改全部历史，不是改一段**。正解是 `git filter-branch -f --env-filter '...GIT_AUTHOR_*/GIT_COMMITTER_*...' -- --all`（同时改 author 与 committer，且保留原始时间），再 `git push --force-with-lease`。
@@ -125,7 +125,7 @@ python maintainer/make_docs_images.py
 ## 7. 待办（接手后可做）
 
 1. **端到端实跑一次**（最高价值）：跑完 Step 0~7 出真实日报，验证渲染裁边与双交付。裁边逻辑依赖模板纸底色 `#f7f4ed`，改模板配色会破坏裁边。
-2. 可选：`claude plugin validate .` 实跑一次（需装 claude CLI）；`npx skills add EDboy-616/finance-daily-v5` 验证 skills.sh 能发现本仓库根 SKILL.md。
+2. 可选：`claude plugin validate .` 实跑一次（需装 claude CLI）；`npx skills add EDboy-616/finance-daily-skill` 验证 skills.sh 能发现本仓库根 SKILL.md。
 3. 可选：CI 里的 `fetch_public.py` 数据源巡检（现在是 smoke 只跑 `--help`，没联网，避免网络抖动误报）。
 4. 可选：给仓库加 topics（`agent-skills`、`claude-skills`、`finance`）提升可发现性。
 5. 可选：`gh skill publish`（GitHub CLI v2.90+）——会按 agentskills.io 规范校验仓库，并可顺手开 immutable releases / tag protection / secret & code scanning（供应链推荐）。`gh skill install` 入口已收录进 README「其他安装方式 ①」与适配层「通用安装器」行。
@@ -134,6 +134,6 @@ python maintainer/make_docs_images.py
 ## 8. 联系上下文
 
 - 用户中文交流，偏好直接执行、不过度确认；此前已授权在本 test 目录内创建文件与 git 操作，并于 2026-11-12 明确同意推送 GitHub（已完成）。**后续改动默认本地提交 + 推送；若用户说"先别推"则以他为准。**
-- 仓库：`https://github.com/EDboy-616/finance-daily-v5`（public）。注意本机 `git config` **全局**身份仍是 EDboy-628，**本仓库 local 身份是 EDboy-616 / `354708082+EDboy-616@users.noreply.github.com`**；GitHub 凭据管理器里两个账号的 token 都在，推送用的是 EDboy-616 的（scope: gist/repo/workflow）。**2026-11-12 15:05 已用 `filter-branch` 把全部 13 个提交的 author 与 committer 统一成 EDboy-616，贡献者列表现在只剩 616（13 次贡献）；旧 hash 全部作废。** 原始 628 历史留在本地分支 `backup-628-original`（未推送），确认无碍后可 `git branch -D backup-628-original`。
-- 原始 zip：`C:\WPS\Downloads\skills-export-20261112\finance-daily-v5.zip`（另有同名导出包含 WorkBuddy 原版，与本仓库无关）。
+- 仓库：`https://github.com/EDboy-616/finance-daily-skill`（public）。注意本机 `git config` **全局**身份仍是 EDboy-628，**本仓库 local 身份是 EDboy-616 / `354708082+EDboy-616@users.noreply.github.com`**；GitHub 凭据管理器里两个账号的 token 都在，推送用的是 EDboy-616 的（scope: gist/repo/workflow）。**2026-11-12 15:05 已用 `filter-branch` 把全部 13 个提交的 author 与 committer 统一成 EDboy-616，贡献者列表现在只剩 616（13 次贡献）；旧 hash 全部作废。** 原始 628 历史留在本地分支 `backup-628-original`（未推送），确认无碍后可 `git branch -D backup-628-original`。
+- 原始 zip：`C:\WPS\Downloads\skills-export-20261112\finance-daily-skill.zip`（另有同名导出包含 WorkBuddy 原版，与本仓库无关）。
 - 本轮调研笔记：`C:\AIdocument\GitHub-cc-ds\skill-2\test\_notes\agent-skills-conventions.md`。

@@ -1,5 +1,5 @@
 {
-  "name": "finance-daily-v5",
+  "name": "finance-daily-skill",
   "owner": {
     "name": "EDboy-616"
   },
@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "finance-daily-v5",
+      "name": "finance-daily-skill",
       "description": "说「金融日报」即生成报刊风市场要闻日报：脚本直连新浪/CNBC/深交所/美国财政部取硬行情，检索并打开权威源做交叉核对，产出 HTML + 3x 高清长图双交付。零连接器、零 API Key。",
       "source": "./",
       "strict": false,

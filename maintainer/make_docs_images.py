@@ -99,7 +99,7 @@ def emblem_svg(size=200, uid=""):
             f'stroke-width="1.8"/>')
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" '
-        f'width="{size}" height="{size}" role="img" aria-label="finance-daily-v5" id="{uid}">'
+        f'width="{size}" height="{size}" role="img" aria-label="finance-daily-skill" id="{uid}">'
         f'<circle cx="100" cy="100" r="95" fill="none" stroke="{LINE}" stroke-width="1.1"/>'
         f'<circle cx="100" cy="100" r="88.5" fill="none" stroke="{GOLD}" stroke-width="0.7" '
         f'stroke-opacity="0.45"/>'

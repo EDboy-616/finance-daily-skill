@@ -47,7 +47,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:
         pass
 
-SKILL_NAME = "finance-daily-v5"
+SKILL_NAME = "finance-daily-skill"
 
 # 「整篇 NNNN 字符」的占位符：整篇拼完才知道真实长度，先占位再回填（等长替换，不引入漂移）
 TOTAL_LEN_SLOT = "####"
@@ -154,7 +154,7 @@ ADAPTERS = {
         "native": "~/.agents/skills",
         "trigger": (
             "触发：会话里说「金融日报」「市场要闻」等触发词（见下方正文触发词一节）。"
-            "注意 Codex 对原生 skill 只认显式 `$finance-daily-v5`，不会按关键词自己跑流程 —— "
+            "注意 Codex 对原生 skill 只认显式 `$finance-daily-skill`，不会按关键词自己跑流程 —— "
             "所以想让触发词生效，必须走「注入式」。"
         ),
         "notes": [
@@ -174,7 +174,7 @@ ADAPTERS = {
         ),
         "notes": [
             "文件名可在 `.gemini/settings.json` 的 `context.fileName` 改；扩展包用 `gemini-extension.json` + `contextFileName`。",
-            "原生 skill 需要显式 `/skill:finance-daily-v5` 调用；关键词自动路由只能靠注入式。",
+            "原生 skill 需要显式 `/skill:finance-daily-skill` 调用；关键词自动路由只能靠注入式。",
         ],
     },
     "QWEN.md": {
@@ -193,20 +193,20 @@ ADAPTERS = {
         "native": ".claude/skills",
         "trigger": "触发：对话里说「金融日报」「市场要闻」等触发词。",
         "notes": [
-            "**Claude Code 的首选不是本文件**：把仓库复制成 `.claude/skills/finance-daily-v5/`，"
+            "**Claude Code 的首选不是本文件**：把仓库复制成 `.claude/skills/finance-daily-skill/`，"
             "Claude 会按 SKILL.md 的 description 自动判定何时读全文，正文不常驻上下文。本文件只给不想建 skills 目录的场景兜底。",
             "Agent SDK 建议 CLAUDE.md 保持在 10k tokens 内（本文件约 5k tokens，安全）。",
         ],
     },
     "cursor-rules.mdc": {
         "title": "Cursor Project Rules 适配",
-        "inject": ".cursor/rules/finance-daily-v5.mdc",
+        "inject": ".cursor/rules/finance-daily-skill.mdc",
         "native": ".cursor/skills",
         "trigger": "触发：用户请求金融日报 / 市场要闻类内容时由 Agent 按 description 匹配加载。",
         "mdc_frontmatter": True,
         "notes": [
             "MDC 的 `description` 就是路由键，已把触发词写全；`alwaysApply: false` = Agent requested（按需加载，别设 true，会每轮吃掉 9k 字符）。",
-            "Cursor 官方建议规则写短（单个 .mdc 上限 1MB，超 500 行建议拆分）。要长期用 Cursor，更合身的做法是装成原生 skill：`.cursor/skills/finance-daily-v5/SKILL.md`，本规则退化成一条索引。",
+            "Cursor 官方建议规则写短（单个 .mdc 上限 1MB，超 500 行建议拆分）。要长期用 Cursor，更合身的做法是装成原生 skill：`.cursor/skills/finance-daily-skill/SKILL.md`，本规则退化成一条索引。",
         ],
     },
     "system-prompt.md": {

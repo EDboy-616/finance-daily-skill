@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://github.com/EDboy-616/finance-daily-v5">
+<a href="https://github.com/EDboy-616/finance-daily-skill">
   <img src="docs/banner.png" alt="金融日报 V5" width="860">
 </a>
 
@@ -14,8 +14,8 @@
 
 <br>
 
-<a href="https://github.com/EDboy-616/finance-daily-v5/actions/workflows/verify.yml">
-  <img src="https://github.com/EDboy-616/finance-daily-v5/actions/workflows/verify.yml/badge.svg" alt="CI">
+<a href="https://github.com/EDboy-616/finance-daily-skill/actions/workflows/verify.yml">
+  <img src="https://github.com/EDboy-616/finance-daily-skill/actions/workflows/verify.yml/badge.svg" alt="CI">
 </a>
 <a href="https://agentskills.io/specification">
   <img src="https://img.shields.io/badge/规范-agentskills.io-4a5366" alt="Agent Skills 规范">
@@ -91,8 +91,8 @@
 ## ✦ 快速开始
 
 ```bash
-git clone https://github.com/EDboy-616/finance-daily-v5.git
-cd finance-daily-v5
+git clone https://github.com/EDboy-616/finance-daily-skill.git
+cd finance-daily-skill
 
 python scripts/install.py --list          # 列出 15 个安装目标及落点（只读，不写文件）
 python scripts/install.py --target claude # 装成当前项目的 .claude/skills/ 原生 skill
@@ -137,7 +137,7 @@ python scripts/fetch_public.py --date 2026-11-12 --out-dir ./raw
 <td><b>原生 skills</b><br><code>skill</code></td>
 <td>把整个 skill 目录复制进宿主的 skills 根（<code>~/.claude/skills/</code>、<code>~/.agents/skills/</code>、<code>~/.qwen/skills/</code> …）</td>
 <td>正文按需加载、省上下文，可用宿主的 skill 管理/更新</td>
-<td>多数宿主对原生 skill <b>只认显式调用</b>（Codex <code>$finance-daily-v5</code>、Gemini <code>/skill:finance-daily-v5</code>），触发词不会自动执行</td>
+<td>多数宿主对原生 skill <b>只认显式调用</b>（Codex <code>$finance-daily-skill</code>、Gemini <code>/skill:finance-daily-skill</code>），触发词不会自动执行</td>
 </tr>
 </table>
 
@@ -149,7 +149,7 @@ python scripts/fetch_public.py --date 2026-11-12 --out-dir ./raw
 > python scripts/install.py --target all --global --dry-run # 先看全部落点，确认后去掉 --dry-run
 > ```
 >
-> `--global` 只作用于原生 skills 目录；inject 目标一律相对项目目录解析。Cursor 没有全局 skills 路径，`--target all --global` 会对它回退成项目级 `.cursor/rules/finance-daily-v5.mdc` 注入。
+> `--global` 只作用于原生 skills 目录；inject 目标一律相对项目目录解析。Cursor 没有全局 skills 路径，`--target all --global` 会对它回退成项目级 `.cursor/rules/finance-daily-skill.mdc` 注入。
 
 ### 各宿主落点与坑
 
@@ -160,7 +160,7 @@ python scripts/fetch_public.py --date 2026-11-12 --out-dir ./raw
 | **GitHub Copilot / VS Code** | `AGENTS.md` | `.github/skills/`<br>`~/.copilot/skills/`<br>亦读 `.claude/skills/`、`.agents/skills/` |
 | **Gemini CLI** | `GEMINI.md` | `.gemini/skills/`<br>`~/.gemini/skills/` |
 | **Qwen Code** | `QWEN.md` | `.qwen/skills/`<br>`~/.qwen/skills/` |
-| **Cursor** | `.cursor/rules/finance-daily-v5.mdc` | `.cursor/skills/` |
+| **Cursor** | `.cursor/rules/finance-daily-skill.mdc` | `.cursor/skills/` |
 | **OpenCode / TRAE / Kiro / Roo / Goose** | `AGENTS.md` | 各自的 `.<宿主>/skills/`<br>（OpenCode 全局为 `~/.config/opencode/skills/`，详见 `--list`） |
 | **CodeBuddy** | `CODEBUDDY.md` | `.codebuddy/skills/`<br>`~/.codebuddy/skills/` |
 | **Antigravity** | —（不支持 inject） | `.agent/skills/`<br>`~/.gemini/antigravity/skills/` |
@@ -206,7 +206,7 @@ python scripts/fetch_public.py --date 2026-11-12 --out-dir ./raw
 ## ✦ 目录结构
 
 ```
-finance-daily-v5/
+finance-daily-skill/
 |-- SKILL.md                          # 技能定义与完整流程（唯一事实源）
 |-- README.md                         # 本文件
 |-- HANDOFF.md                        # 维护者交接：约定、验证、待办
@@ -243,10 +243,10 @@ finance-daily-v5/
 <summary><b>① GitHub CLI —— gh skill（官方安装器，v2.90+）</b></summary>
 
 ```bash
-gh skill install EDboy-616/finance-daily-v5                       # 浏览并交互安装
-gh skill install EDboy-616/finance-daily-v5 finance-daily-v5      # 直接装本 skill
-gh skill install EDboy-616/finance-daily-v5 --agent claude-code --scope user
-gh skill preview EDboy-616/finance-daily-v5                       # 装前审阅内容
+gh skill install EDboy-616/finance-daily-skill                       # 浏览并交互安装
+gh skill install EDboy-616/finance-daily-skill finance-daily-skill      # 直接装本 skill
+gh skill install EDboy-616/finance-daily-skill --agent claude-code --scope user
+gh skill preview EDboy-616/finance-daily-skill                       # 装前审阅内容
 ```
 
 支持 Copilot / Claude Code / Cursor / Codex / Gemini CLI 等宿主（public preview）。注意两点：
@@ -260,11 +260,11 @@ gh skill preview EDboy-616/finance-daily-v5                       # 装前审阅
 
 ```bash
 # 个人级（所有项目可用）
-git clone https://github.com/EDboy-616/finance-daily-v5.git ~/.claude/skills/finance-daily-v5
-# Windows PowerShell: $env:USERPROFILE\.claude\skills\finance-daily-v5
+git clone https://github.com/EDboy-616/finance-daily-skill.git ~/.claude/skills/finance-daily-skill
+# Windows PowerShell: $env:USERPROFILE\.claude\skills\finance-daily-skill
 
 # 项目级
-git clone https://github.com/EDboy-616/finance-daily-v5.git .claude/skills/finance-daily-v5
+git clone https://github.com/EDboy-616/finance-daily-skill.git .claude/skills/finance-daily-skill
 ```
 
 其他宿主把路径换成 `.agents/skills/`、`.gemini/skills/`、`.qwen/skills/` 等（见上表）。
@@ -276,11 +276,11 @@ git clone https://github.com/EDboy-616/finance-daily-v5.git .claude/skills/finan
 ```bash
 # Claude Code：本地市场 + 安装
 claude plugin marketplace add ./
-claude plugin install finance-daily-v5@finance-daily-v5
+claude plugin install finance-daily-skill@finance-daily-skill
 claude plugin validate .            # 可选：校验清单
 
-# claude.ai：打上传包（根 = finance-daily-v5/ 文件夹，符合官方要求）
-python scripts/package_claudeai.py  # → dist/finance-daily-v5-5.0.1.zip
+# claude.ai：打上传包（根 = finance-daily-skill/ 文件夹，符合官方要求）
+python scripts/package_claudeai.py  # → dist/finance-daily-skill-5.0.1.zip
 ```
 
 claude.ai 侧：Settings → Capabilities → Skills → Upload a skill（需开启 Code execution 与 File search）。
@@ -293,7 +293,7 @@ claude.ai 侧：Settings → Capabilities → Skills → Upload a skill（需开
 python scripts/build_adapters.py --check && python scripts/validate_skill.py
 ```
 
-装好后重启宿主会话；Claude Code 里输入 `/` 应能看到 `finance-daily-v5`。
+装好后重启宿主会话；Claude Code 里输入 `/` 应能看到 `finance-daily-skill`。
 </details>
 
 ---

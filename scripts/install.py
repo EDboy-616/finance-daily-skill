@@ -15,7 +15,7 @@ install.py — 把本 skill 装进各家 agent 宿主（Windows / macOS / Linux 
 
 两种安装模式（对应两种真实机制，别混）:
   skill   把整个 skill 目录按字节复制到宿主的原生 skills 根 → 正文按需加载、省上下文。
-          代价：多数宿主对原生 skill 只认显式调用（Codex `$finance-daily-v5`、Gemini `/skill:...`），
+          代价：多数宿主对原生 skill 只认显式调用（Codex `$finance-daily-skill`、Gemini `/skill:...`），
           说「金融日报」不会自动触发。
   inject  把 adapters/ 里对应宿主的整篇正文写进该宿主**唯一常驻注入**的上下文文件
           （AGENTS.md / GEMINI.md / QWEN.md / CLAUDE.md），用 BEGIN/END 受管块包住，
@@ -23,8 +23,8 @@ install.py — 把本 skill 装进各家 agent 宿主（Windows / macOS / Linux 
   两者可以同时装：注入负责自动触发，原生 skill 负责显式调用与版本升级。
 
 安全约束:
-  - inject 只增删自己 `<!-- BEGIN finance-daily-v5 -->` / `<!-- END finance-daily-v5 -->` 之间的内容。
-  - skill 模式默认不覆盖已存在的目标目录；加 --force 时，也只覆盖内容里带本 skill 标识（name: finance-daily-v5）的目录。
+  - inject 只增删自己 `<!-- BEGIN finance-daily-skill -->` / `<!-- END finance-daily-skill -->` 之间的内容。
+  - skill 模式默认不覆盖已存在的目标目录；加 --force 时，也只覆盖内容里带本 skill 标识（name: finance-daily-skill）的目录。
   - 不跟随符号链接跑出源目录，不复制 raw/ outputs/ __pycache__ .git adapters/ maintainer/。
 """
 from __future__ import annotations
@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ADAPTERS = ROOT / "adapters"
-SKILL_NAME = "finance-daily-v5"
+SKILL_NAME = "finance-daily-skill"
 BLOCK_BEGIN = f"<!-- BEGIN {SKILL_NAME} -->"
 BLOCK_END = f"<!-- END {SKILL_NAME} -->"
 
@@ -60,7 +60,7 @@ HOSTS = {
         "inject": ("AGENTS.md", "AGENTS.md"),
         "skills_project": ".agents/skills",
         "skills_global": "~/.agents/skills",
-        "note": "Codex 的 skill 路径是 .agents/skills（没有 .codex/skills）；原生 skill 要显式 $finance-daily-v5，自动触发请用 inject。",
+        "note": "Codex 的 skill 路径是 .agents/skills（没有 .codex/skills）；原生 skill 要显式 $finance-daily-skill，自动触发请用 inject。",
     },
     "agents": {
         "label": "AGENTS.md 通用系（Amp / Warp / Zed / 一切读 AGENTS.md 的 agent）",
@@ -92,7 +92,7 @@ HOSTS = {
     },
     "cursor": {
         "label": "Cursor",
-        "inject": (".cursor/rules/finance-daily-v5.mdc", "cursor-rules.mdc"),
+        "inject": (".cursor/rules/finance-daily-skill.mdc", "cursor-rules.mdc"),
         "skills_project": ".cursor/skills",
         "skills_global": None,
         "note": "inject 模式直接写成 .mdc 规则文件（不是受管块）；skill 模式更适合长期使用。",
