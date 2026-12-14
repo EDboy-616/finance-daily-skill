@@ -56,6 +56,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: finance-daily-v5-claudeai-zip
+          name: finance-daily-skill-claudeai-zip
           path: dist/*.zip
           if-no-files-found: error
